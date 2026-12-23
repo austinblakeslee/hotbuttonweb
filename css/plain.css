@@ -1,0 +1,4 @@
+/* Plain dark page used by 404.html and the redirect pages */
+body{font-family:system-ui,sans-serif;background:#171717;color:#fff;padding:48px 24px;font-size:20px;line-height:1.5}
+h1{color:#ffd21f;font-size:48px;margin:0 0 16px}
+a{color:#ffd21f;font-weight:700}

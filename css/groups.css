@@ -1,0 +1,4 @@
+.hero .wrap{display: flex; flex-direction: column; gap: 24px; padding-block: 56px 64px;}
+h1{font-size: clamp(40px, 7vw, 88px); line-height: 0.98;}
+.lede{margin: 0px; font-size: 20px; line-height: 1.5; max-width: 1500px;}
+.status{font-size:20px;padding:24px 0}

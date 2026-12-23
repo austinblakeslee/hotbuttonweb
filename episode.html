@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Listen to an episode of Hot Button, the podcast about strange and interesting stories in the world of video games.">
+<meta property="og:site_name" content="Hot Button">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hot Button Episode">
+<meta property="og:description" content="Listen to an episode of Hot Button, the podcast about strange and interesting stories in the world of video games.">
+<meta property="og:image" content="https://pbcdn1.podbean.com/imglogo/image-logo/3841530/HB_SQUARE_1400x1400.png">
+<meta property="og:image:alt" content="Hot Button podcast artwork">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Hot Button Episode">
+<meta name="twitter:description" content="Listen to an episode of Hot Button, the podcast about strange and interesting stories in the world of video games.">
+<meta name="twitter:image" content="https://pbcdn1.podbean.com/imglogo/image-logo/3841530/HB_SQUARE_1400x1400.png">
+<title>Hot Button Episode</title>
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/episode.css">
+<link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+
+<script src="js/layout.js"></script>
+
+<main>
+<section class="hero">
+  <div class="wrap episode-layout">
+    <div class="episode-card">
+      <div class="episode-art"><img id="ep-art" alt="Episode artwork" width="440" height="440"></div>
+      <div class="ep-main">
+        <div class="episode-heading">
+          <div class="meta">
+            <span class="episode-meta" id="ep-tag">EPISODE</span>
+            <span class="episode-meta-separator" aria-hidden="true">·</span>
+            <span class="episode-meta" id="ep-date"></span>
+          </div>
+          <h1 id="ep-title">Loading episode...</h1>
+        </div>
+        <div class="player" id="player" hidden>
+          <audio id="audio" preload="metadata"></audio>
+          <div class="controls">
+            <button type="button" class="bigplay" id="play" aria-label="Play">
+              <svg class="i-play" width="34" height="34" viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3 L22 13 L6 23 Z" fill="currentColor"/></svg>
+              <svg class="i-pause" width="34" height="34" viewBox="0 0 26 26" aria-hidden="true"><rect x="5" y="3" width="6" height="20" fill="currentColor"/><rect x="15" y="3" width="6" height="20" fill="currentColor"/></svg>
+            </button>
+            <div class="skips">
+              <button type="button" class="ctl skip-ctl" id="back15" aria-label="Back 15 seconds"><img src="logos/15-second-minus.webp" alt="-15s" onerror="this.parentElement.textContent='-15s'"></button>
+              <button type="button" class="ctl skip-ctl" id="fwd15" aria-label="Forward 15 seconds"><img src="logos/15-second-plus.webp" alt="+15s" onerror="this.parentElement.textContent='+15s'"></button>
+            </div>
+          </div>
+          <div class="scrub">
+            <span id="cur">0:00</span>
+            <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="Seek">
+            <span id="dur">--:--</span>
+          </div>
+          <div class="bottom">
+            <div class="vol">
+              <button type="button" class="ctl vbtn" id="mute" aria-label="Mute" aria-pressed="false">
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M15 9l6 6M21 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </button>
+              <input type="range" id="vol" min="0" max="100" value="100" step="1" aria-label="Volume">
+            </div>
+            <button type="button" class="ctl" id="speed" aria-label="Playback speed">1x</button>
+          </div>
+        </div>
+        <p class="nolisten" id="nolisten" hidden>The player is not available for this episode yet. You can still listen on Podbean.</p>
+      </div>
+    </div>
+    <div class="btns episode-actions">
+      <a class="btn btn-yellow" id="podbean-link2" href="https://hotbutton.podbean.com/" target="_blank" rel="noopener" hidden>Open on Podbean</a>
+      <a class="btn btn-yellow" href="episodes.html">All episodes</a>
+      <span id="groups" style="display:contents"></span>
+    </div>
+  </div>
+</section>
+
+<div class="stripe" aria-hidden="true"></div>
+
+<section class="desc" id="desc-sec" hidden>
+  <div class="wrap">
+    <h2>Episode Description</h2>
+    <div class="desc-body" id="desc"></div>
+  </div>
+</section>
+
+<section class="more" id="more" hidden>
+  <div class="wrap">
+    <div class="kl">
+      <h2>Keep Listening</h2>
+      <div class="pn">
+        <a id="newer" class="gone"><img class="pimg" alt="" width="56" height="56"><span class="ptxt"><span class="dir">&laquo; Newer episode</span><span class="t"></span><span class="d"></span></span></a>
+        <div id="now" class="now" aria-current="true"><img class="pimg" alt="" width="56" height="56"><span class="ptxt"><span class="dir">You are here</span><span class="t"></span><span class="d"></span></span></div>
+        <a id="older" class="gone"><img class="pimg" alt="" width="56" height="56"><span class="ptxt"><span class="dir">Older episode &raquo;</span><span class="t"></span><span class="d"></span></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+
+<script src="js/common.js"></script>
+<script src="js/series-data.js"></script>
+<script src="js/episode.js"></script>
+</body>
+</html>
