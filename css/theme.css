@@ -133,22 +133,22 @@ body.has-side main{border-left: 1px solid rgb(58, 0, 2);}
 .lrow{display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-bottom: 1px solid rgb(227, 227, 227); color: rgb(34, 34, 34);}
 .lrow:last-child{border-bottom: 0px;}
 .lrow:hover{background: rgb(255, 243, 163);}
-.lrow img{flex: 0 0 auto; width: 72px; height: 72px; object-fit: cover; border: 2px solid rgb(255, 255, 255); border-radius: 4px; box-shadow: rgba(0, 0, 0, 0.5) 0px 1px 4px; background: rgb(23, 23, 23);}
+.lrow img{flex: 0 0 auto; width: 100px; height: 100px; object-fit: cover; border: 2px solid rgb(255, 255, 255); border-radius: 4px; box-shadow: rgba(0, 0, 0, 0.5) 0px 1px 4px; background: rgb(23, 23, 23);}
 .lmain{flex: 1 1 0%; min-width: 0px; display: flex; flex-direction: column; gap: 4px;}
 .lmeta{display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center;}
 .lmeta .tag{padding: 3px 7px;}
 .lmeta .date{background: none; color: rgb(102, 102, 102); padding: 0px; font-size: 12px;}
-.ltitle{font-weight: bold; font-size: 17px; line-height: 1.25; color: rgb(159, 0, 4); text-decoration: underline; overflow-wrap: anywhere;}
+.ltitle{font-weight: bold; font-size: clamp(18px, 2.4vw, 24px); line-height: 1.25; color: rgb(159, 0, 4); text-decoration: underline; overflow-wrap: anywhere;}
 .ldesc{margin: 0px; font-size: 13px; line-height: 1.45; color: rgb(85, 85, 85); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;}
 .lgo{flex: 0 0 auto; padding: 6px 14px; border-radius: 20px; border: 1px solid rgb(122, 90, 0); font: bold 12px var(--pixel); color: rgb(58, 42, 0); background: var(--gloss-gold); box-shadow: rgb(255, 255, 255) 0px 1px 0px inset, rgba(0, 0, 0, 0.35) 0px 2px 3px; text-shadow: rgba(255, 255, 255, 0.6) 0px 1px 0px;}
 .lrow:hover .lgo{filter: brightness(1.08);}
 .episodes .btns{margin-top: 18px;}
 @media (max-width: 560px){
 .lrow{gap: 10px; padding: 10px;}
-.lrow img{width: 56px; height: 56px;}
-.ltitle{font-size: 15px;}
+.lrow img{width: 76px; height: 76px;}
+.ltitle{font-size: 16px;}
 .lgo{display: none;}
-.ldesc{-webkit-line-clamp: 2; font-size: 12px;}
+.ldesc{display: none;}
 }
 .lmeta .tag{display: inline-block !important;}
 .more .wrap{padding-block: 28px;}
