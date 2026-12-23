@@ -46,9 +46,10 @@
 
   var header = '<header class="nav" id="menu"><div class="wrap">' +
     '<a class="brand" href="index.html"><img src="' + LOGO + '" alt="' + SITE_NAME + ' logo"><span>' + SITE_NAME + '</span></a>' +
+    '<button type="button" class="btn btn-sm menu-btn" aria-expanded="false" aria-controls="site-menu">Menu</button>' +
     '</div></header>';
 
-  var side = '<aside class="side" aria-label="Site menu"><div class="side-in">' +
+  var side = '<aside class="side" id="site-menu" aria-label="Site menu"><div class="side-in">' +
     box('Navigation', NAV.map(link).join('')) +
     box('Collections', COLLECTIONS.map(link).join('')) +
     box('Listen &amp; Subscribe', externalLinks(LISTEN)) +
@@ -65,6 +66,14 @@
 
   // The banner and menu go in right where this script tag sits, so they never flash in late.
   document.currentScript.insertAdjacentHTML('beforebegin', header + side);
+
+  // On phones the menu is hidden until the Menu button in the banner is tapped.
+  var menuBtn = document.querySelector('.menu-btn');
+  menuBtn.addEventListener('click', function () {
+    var open = document.body.classList.toggle('menu-open');
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.textContent = open ? 'Close' : 'Menu';
+  });
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelector('main').insertAdjacentHTML('afterend', footer);
   });

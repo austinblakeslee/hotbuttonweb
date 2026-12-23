@@ -17,9 +17,9 @@
     var out = eps.filter(function (e) { return D.has(group, e.title); });
     return out.reverse(); // list is newest first, so this is oldest first
   }
-  function card(group, items) {
+  function card(group, items, fixed) {
     var id = D.slug(key, group.name);
-    var h = '<details id="' + id + '"><summary><span class="sum-main"><span class="sum-name">' + esc(group.name) + '</span>' +
+    var h = '<details id="' + id + '"' + (fixed ? ' class="fixed" open' : '') + '><summary><span class="sum-main"><span class="sum-name">' + esc(group.name) + '</span>' +
       (group.blurb ? '<span class="sum-blurb">' + esc(group.blurb) + '</span>' : '') + '</span>' +
       '<span class="tag">' + items.length + meta.tag + '</span><span class="chev" aria-hidden="true"></span></summary><ul class="parts">';
     items.forEach(function (e) {
@@ -51,11 +51,12 @@
       if (items.length) { html += card(g, items); n++; last = g; }
     });
     if (n === 1) {
-      // Only one group on this page (Movie Commentaries): show its episodes straight away, no expand/collapse.
-      var only = D[key].filter(function (g) { return resolve(eps, g).length; })[0];
-      html = '<ul class="parts parts-flat">' + card(only, resolve(eps, only)).replace(/^[\s\S]*?<ul class="parts">/, '').replace(/<\/details>$/, '').replace(/<\/ul>$/, '') + '</ul>';
+      // Only one group on this page (Movie Commentaries): keep its title bar, but always open and not clickable.
+      html = card(last, resolve(eps, last), true);
     }
     list.innerHTML = html;
+    var fixed = list.querySelector('details.fixed summary');
+    if (fixed) fixed.addEventListener('click', function (e) { e.preventDefault(); });
     openHash();
   }).catch(function () {
     list.innerHTML = '<p class="status">Could not load the episode list. If you opened this page straight from a folder, view it through your website or a local server instead.</p>';
